@@ -1,0 +1,27 @@
+<div class="detail-container">
+  <a href="/my-project" class="btn btn-secondary mb-3">← Back</a>
+  <div id="project-detail">
+    {{#if project}}
+    <h1>{{project.name}}</h1>
+    {{#if project.imageData}}
+    <img src="{{project.imageData}}" alt="{{project.name}} image" style="max-width: 600px;">
+    {{/if}}
+
+    <h3>Project Details</h3>
+    <p><strong>Start Date:</strong> {{project.startDate}}</p>
+    <p><strong>End Date:</strong> {{project.endDate}}</p>
+
+    <h3>Description</h3>
+    <p>{{project.description}}</p>
+
+    <h3>Technologies Used</h3>
+    <ul>
+      {{#each project.technologies}}
+      <li>{{this}}</li>
+      {{/each}}
+    </ul>
+    {{else}}
+    <p>Project not found.</p>
+    {{/if}}
+  </div>
+</div>

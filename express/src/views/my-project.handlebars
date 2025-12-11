@@ -1,0 +1,24 @@
+<div class="row justify-content-center">
+  <div class="col-12">
+    <h2 class="header-project">My Projects</h2>
+    <div id="projects-container" class="row g-3 justify-content-center">
+      {{#each projects}}
+      <div class="project-box">
+        <h3>{{this.name}}</h3>
+        <p><strong>Duration:</strong> {{this.startDate}} to {{this.endDate}}</p>
+        <p>{{this.description}}</p>
+        <p><strong>Technologies:</strong>
+        <ul>{{#each this.technologies}}<li>{{this}}</li>{{/each}}</ul>
+        </p>
+        {{#if this.imageData}}
+        <img src="{{this.imageData}}" alt="{{this.name}} image">
+        {{/if}}
+        <div style="margin-top:10px; display:flex; gap:8px;">
+          <a href="#" class="btn btn-secondary">Edit</a>
+          <a href="/project/{{@index}}" class="btn btn-dark">Detail</a>
+        </div>
+      </div>
+      {{/each}}
+    </div>
+  </div>
+</div>
