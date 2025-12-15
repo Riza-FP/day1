@@ -1,21 +1,79 @@
 <div class="row justify-content-center">
+  <div class="col-md-6 mb-5">
+    <h1 class="text-center mb-4">Add My Project</h1>
+    <form action="/my-project" method="POST" class="shadow p-4 rounded bg-white">
+      <div class="mb-3">
+        <label for="name" class="form-label">Project Name</label>
+        <input type="text" id="name" name="name" class="form-control" required>
+      </div>
+
+      <div class="row mb-3">
+        <div class="col">
+          <label for="startDate" class="form-label">Start Date</label>
+          <input type="date" id="startDate" name="startDate" class="form-control" required>
+        </div>
+        <div class="col">
+          <label for="endDate" class="form-label">End Date</label>
+          <input type="date" id="endDate" name="endDate" class="form-control" required>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea id="description" name="description" rows="4" class="form-control" required></textarea>
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Technologies</label>
+        <div class="d-flex flex-wrap gap-3">
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="technologies" value="Node JS" id="techNode">
+            <label class="form-check-label" for="techNode">Node JS</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="technologies" value="React JS" id="techReact">
+            <label class="form-check-label" for="techReact">React JS</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="technologies" value="Next JS" id="techNext">
+            <label class="form-check-label" for="techNext">Next JS</label>
+          </div>
+          <div class="form-check">
+            <input class="form-check-input" type="checkbox" name="technologies" value="TypeScript" id="techTS">
+            <label class="form-check-label" for="techTS">TypeScript</label>
+          </div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">Upload Image</label>
+        <input type="file" id="image" name="image" class="form-control">
+
+      </div>
+
+      <button type="submit" class="btn btn-dark d-block mx-auto mt-4 px-5">Submit</button>
+    </form>
+  </div>
+</div>
+
+<div class="row justify-content-center">
   <div class="col-12">
     <h2 class="header-project">My Projects</h2>
     <div id="projects-container" class="row g-3 justify-content-center">
       {{#each projects}}
       <div class="project-box">
         <h3>{{this.name}}</h3>
-        <p><strong>Duration:</strong> {{this.startDate}} to {{this.endDate}}</p>
+        <p><strong>Duration:</strong> {{this.start_date}} to {{this.end_date}}</p>
         <p>{{this.description}}</p>
         <p><strong>Technologies:</strong>
         <ul>{{#each this.technologies}}<li>{{this}}</li>{{/each}}</ul>
         </p>
-        {{#if this.imageData}}
-        <img src="{{this.imageData}}" alt="{{this.name}} image">
+        {{#if this.image}}
+        <img src="{{this.image}}" alt="{{this.name}} image">
         {{/if}}
         <div style="margin-top:10px; display:flex; gap:8px;">
-          <a href="#" class="btn btn-secondary">Edit</a>
-          <a href="/project/{{@index}}" class="btn btn-dark">Detail</a>
+
+          <a href="/project/{{this.id}}" class="btn btn-dark">Detail</a>
         </div>
       </div>
       {{/each}}
