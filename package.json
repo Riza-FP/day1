@@ -20,8 +20,11 @@
   },
   "homepage": "https://github.com/Riza-FP/day1#readme",
   "dependencies": {
+    "bcrypt": "^6.0.0",
     "express": "^5.2.1",
+    "express-flash": "^0.0.2",
     "express-handlebars": "^7.0.7",
+    "express-session": "^1.18.2",
     "pg": "^8.16.3"
   }
 }

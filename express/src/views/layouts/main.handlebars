@@ -25,7 +25,19 @@
           <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
           <li class="nav-item"><a class="nav-link" href="/my-project">My Project</a></li>
         </ul>
-        <a class="btn btn-dark" href="#">Contact</a>
+
+        <div class="d-flex align-items-center gap-3">
+          {{#if isLogin}}
+          <span class="text-dark fw-bold">Welcome, {{user.username}}</span>
+          <form action="/logout" method="POST" class="m-0">
+            <button type="submit" class="btn btn-danger">Logout</button>
+          </form>
+          {{else}}
+          <a class="nav-link text-dark fw-bold" href="/register">Register</a>
+          <a class="nav-link text-dark fw-bold" href="/login">Login</a>
+          {{/if}}
+          <a class="btn btn-dark" href="#">Contact</a>
+        </div>
       </div>
     </div>
   </nav>
