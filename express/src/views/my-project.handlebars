@@ -1,7 +1,7 @@
 <div class="row justify-content-center">
   <div class="col-md-6 mb-5">
     <h1 class="text-center mb-4">Add My Project</h1>
-    <form action="/my-project" method="POST" class="shadow p-4 rounded bg-white">
+    <form action="/my-project" method="POST" class="shadow p-4 rounded bg-white" enctype="multipart/form-data">
       <div class="mb-3">
         <label for="name" class="form-label">Project Name</label>
         <input type="text" id="name" name="name" class="form-control" required>
@@ -73,6 +73,10 @@
         {{/if}}
         <div style="margin-top:10px; display:flex; gap:8px;">
 
+          <a href="/edit-project/{{this.id}}" class="btn btn-secondary">Edit</a>
+          <form action="/delete-project/{{this.id}}" method="POST" style="display:inline;">
+            <button type="submit" class="btn btn-danger">Delete</button>
+          </form>
           <a href="/project/{{this.id}}" class="btn btn-dark">Detail</a>
         </div>
       </div>
